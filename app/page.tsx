@@ -118,7 +118,7 @@ export default function Home() {
         id="tools"
         className="mx-auto max-w-[1800px] scroll-mt-8 px-6 pb-16 sm:px-12"
       >
-        <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-5">
+        <div className="grid gap-5 sm:grid-cols-2 md:grid-cols-4 xl:grid-cols-5">
           {TOOLS.map(({ slug, title, desc, icon: Icon }) => (
             <Link
               key={slug}

@@ -1,10 +1,8 @@
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
-import type { 
-  Metadata, 
-  Viewport 
-} from "next";
+import type { Metadata, Viewport } from "next";
+import { ThemeProvider } from "@/components/ThemeProvider";
 import { Roboto, Raleway } from "next/font/google";
 import { SITE } from "@/lib/site";
 
@@ -56,6 +54,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       className={`${roboto.variable} ${raleway.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
       <head>
         <meta
@@ -65,9 +64,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
       </head>
       <body className="min-h-full flex flex-col items-center">
-        <Navbar />
-        {children}
-        <Footer />
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <Navbar />
+          {children}
+          <Footer />
+        </ThemeProvider>
       </body>
     </html>
   );
