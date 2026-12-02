@@ -1,6 +1,13 @@
 /* eslint-disable @next/next/no-img-element */
 "use client"
 
+import ActionButton from "@/components/layout/ActionButton"
+import FileCard from "@/components/layout/FileCard"
+import FileDropzone from "@/components/layout/FileDropzone"
+import ResultCard from "@/components/layout/ResultCard"
+import SectionContainer from "../layout/SectionContainer"
+
+import { usePdfDocument } from "@/hooks/usePdfDocument"
 import {
   ChevronLeft,
   ChevronRight,
@@ -11,11 +18,6 @@ import {
   Undo2,
 } from "lucide-react"
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react"
-import ActionButton from "@/components/layout/ActionButton"
-import FileCard from "@/components/layout/FileCard"
-import FileDropzone from "@/components/layout/FileDropzone"
-import ResultCard from "@/components/layout/ResultCard"
-import { usePdfDocument } from "@/hooks/usePdfDocument"
 import { PDF_FILES } from "@/lib/files"
 import { formatBytes as fmt } from "@/lib/format"
 import { safeFilename } from "@/services/merge"
@@ -247,7 +249,7 @@ export default function PdfReorder() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-5xl space-y-6 p-6">
+    <SectionContainer>
       <FileDropzone
         accept={PDF_FILES}
         onFiles={pick}
@@ -500,6 +502,6 @@ export default function PdfReorder() {
           <span className="text-muted-foreground">({fmt(result.size)})</span>
         </ResultCard>
       )}
-    </div>
+    </SectionContainer>
   )
 }

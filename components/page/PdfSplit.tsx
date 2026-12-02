@@ -5,6 +5,7 @@ import FileDropzone from "../layout/FileDropzone"
 import FileCard from "../layout/FileCard"
 import ActionButton from "../layout/ActionButton"
 import ResultCard from "../layout/ResultCard"
+import SectionContainer from "../layout/SectionContainer"
 
 import { usePdfDocument } from "@/hooks/usePdfDocument"
 import { PDF_FILES } from "@/lib/files"
@@ -148,7 +149,8 @@ export default function PdfSplit() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-7xl space-y-6 p-6">
+    
+    <SectionContainer>
       {/* Upload */}
       <FileDropzone
         accept={PDF_FILES}
@@ -367,6 +369,6 @@ export default function PdfSplit() {
           <span className="text-muted-foreground">({fmt(result.size)})</span>
         </ResultCard>
       )}
-    </div>
+    </SectionContainer>
   )
 }

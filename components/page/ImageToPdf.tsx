@@ -5,6 +5,7 @@ import FileDropzone from "../layout/FileDropzone";
 import ActionButton from "../layout/ActionButton";
 import ResultCard from "../layout/ResultCard";
 import OptionCards from "../layout/OptionCards";
+import SectionContainer from "../layout/SectionContainer";
 
 import { IMAGE_FILES } from "@/lib/files";
 import { formatBytes as fmt } from "@/lib/format";
@@ -245,7 +246,7 @@ export default function ImageToPdf() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-7xl space-y-6 p-6">
+    <SectionContainer>
       {/* Upload */}
       <FileDropzone
         accept={IMAGE_FILES}
@@ -543,6 +544,6 @@ export default function ImageToPdf() {
           <span className="text-muted-foreground">({fmt(result.size)})</span>
         </ResultCard>
       )}
-    </div>
+    </SectionContainer>
   );
 }

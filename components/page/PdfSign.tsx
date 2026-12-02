@@ -1,14 +1,16 @@
 /* eslint-disable @next/next/no-img-element */
 "use client"
 
-import { ChevronLeft, ChevronRight, Copy, Minus, Plus, Trash2 } from "lucide-react"
-import { useEffect, useMemo, useRef, useState } from "react"
 import ActionButton from "@/components/layout/ActionButton"
 import FileDropzone from "@/components/layout/FileDropzone"
 import PageStage from "@/components/page/sign/PageStage"
 import PlacedSignature from "@/components/page/sign/PlacedSignature"
-import SignatureCreator, { InkPicker } from "@/components/page/sign/SignatureCreator"
 import ResultCard from "@/components/layout/ResultCard"
+import SectionContainer from "../layout/SectionContainer"
+
+import { useEffect, useMemo, useRef, useState } from "react"
+import { ChevronLeft, ChevronRight, Copy, Minus, Plus, Trash2 } from "lucide-react"
+import SignatureCreator, { InkPicker } from "@/components/page/sign/SignatureCreator"
 import { usePdfDoc } from "@/hooks/usePdfDoc"
 import { PDF_FILES } from "@/lib/files"
 import { formatBytes as fmt } from "@/lib/format"
@@ -231,7 +233,7 @@ export default function PdfSign() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-7xl space-y-8 p-6">
+    <SectionContainer>
       {!file ? (
         <FileDropzone
           accept={PDF_FILES}
@@ -517,6 +519,6 @@ export default function PdfSign() {
           </p>
         </div>
       )}
-    </div>
+    </SectionContainer>
   )
 }

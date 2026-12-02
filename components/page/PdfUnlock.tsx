@@ -1,11 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import ActionButton from "@/components/layout/ActionButton";
 import FileBar from "@/components/layout/FileBar";
 import FileDropzone from "@/components/layout/FileDropzone";
 import PasswordField from "@/components/layout/PasswordField";
 import ResultCard from "@/components/layout/ResultCard";
+import SectionContainer from "../layout/SectionContainer";
+
+import { useEffect, useRef, useState } from "react";
 import { useProtection } from "@/hooks/useProtection";
 import { PDF_FILES } from "@/lib/files";
 import { formatBytes as fmt } from "@/lib/format";
@@ -108,7 +110,7 @@ export default function PdfUnlock() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-7xl space-y-6 p-6">
+    <SectionContainer>
       <FileDropzone
         accept={PDF_FILES}
         onFiles={pick}
@@ -227,6 +229,6 @@ export default function PdfUnlock() {
           </p>
         </div>
       )}
-    </div>
+    </SectionContainer>
   );
 }

@@ -5,6 +5,7 @@ import FileCard from "../layout/FileCard";
 import FileDropzone from "../layout/FileDropzone";
 import ActionButton from "../layout/ActionButton";
 import ResultCard from "../layout/ResultCard";
+import SectionContainer from "../layout/SectionContainer";
 
 import { PDF_FILES } from "@/lib/files";
 import { formatBytes as fmt } from "@/lib/format";
@@ -281,7 +282,7 @@ export default function PdfToImage() {
   const showQuality = format !== "png";
 
   return (
-    <div className="mx-auto w-full max-w-7xl space-y-6 p-6">
+    <SectionContainer>
       {/* Upload */}
       <FileDropzone
         accept={PDF_FILES}
@@ -569,6 +570,6 @@ export default function PdfToImage() {
           </ul>
         </div>
       )}
-    </div>
+    </SectionContainer>
   );
 }
