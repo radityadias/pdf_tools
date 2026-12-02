@@ -12,7 +12,7 @@ export default function Navbar() {
 
     return (
         <nav className="fixed top-0 left-0 w-full bg-card border-b border-border z-50">
-        <div className="w-full mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="w-full mx-auto px-5 sm:px-6 md:px-25">
             <div className="flex justify-between h-16 items-center">
             
             {/* Logo / Brand Name */}

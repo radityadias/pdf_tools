@@ -1,6 +1,7 @@
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import Hero from "@/components/layout/Hero";
+import SectionContainer from "@/components/layout/SectionContainer";
 
 import type { Metadata } from "next";
 
@@ -12,7 +13,7 @@ import { TOOLS } from "@/lib/tools";
 
 export const metadata: Metadata = {
   title: {
-    absolute: `${SITE.name}: Free PDF Tools to Compress, Merge, Split & Sign` ,
+    absolute: `${SITE.name}: Free PDF Tools to Compress, Merge, Split & Sign`,
   },
   description:
     "Compress, merge, split, sign, protect and convert PDFs without uploading them. Every tool runs in your browser, with no account and no watermark.",
@@ -93,9 +94,9 @@ const FAQ = [
 ];
 
 const heroData = {
-    title: "Every PDF tool you need, in your browser",
-    desc: "Compress, merge and split PDFs for free. No signup, and your files never leave your device.",
-  };
+  title: "Every PDF tool you need, in your browser",
+  desc: "Compress, merge and split PDFs for free. No signup, and your files never leave your device.",
+};
 
 const chip =
   "inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-3 py-1.5 text-sm font-medium transition hover:border-primary/50 hover:bg-secondary";
@@ -113,91 +114,93 @@ export default function Home() {
       {/* Hero */}
       <Hero title={heroData.title} desc={heroData.desc} />
 
-      {/* Tools: one flat grid, the original card design */}
-      <section
-        id="tools"
-        className="mx-auto max-w-[1800px] scroll-mt-8 px-6 pb-16 sm:px-12"
-      >
-        <div className="grid gap-5 sm:grid-cols-2 md:grid-cols-4 xl:grid-cols-5">
+      {/* Tools Grid*/}
+      <SectionContainer id="tools-card">
+        <div className="grid gap-3 md:gap-5 sm:grid-cols-2 md:grid-cols-5">
           {TOOLS.map(({ slug, title, desc, icon: Icon }) => (
             <Link
               key={slug}
               href={`/${slug}`}
-              className="group rounded-2xl border border-border bg-card p-6 shadow-sm transition
+              className="group flex flex-col gap-2 rounded-2xl border border-border bg-card p-3 md:p-6 shadow-sm transition
                          hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md
                          focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/30"
             >
-              <span className="grid h-12 w-12 place-items-center rounded-xl bg-secondary text-primary transition group-hover:bg-primary group-hover:text-primary-foreground">
-                <Icon className="h-6 w-6" aria-hidden />
-              </span>
-              <h2 className="mt-4 text-xl! font-bold">{title}</h2>
+              <div className="flex items-center md:flex-col md:items-start gap-2 md:gap-0">
+                <span className="grid h-10 md:h-12 w-10 md:w-12 place-items-center rounded-xl bg-secondary text-primary transition group-hover:bg-primary group-hover:text-primary-foreground">
+                  <Icon className="h-4 md:h-6 w-4 md:w-6" aria-hidden />
+                </span>
+                <h3 className="md:mt-4">{title}</h3>
+              </div>
               <p className="mt-1 text-sm text-muted-foreground">{desc}</p>
             </Link>
           ))}
         </div>
-      </section>
+      </SectionContainer>
 
       {/* Real situations */}
-      <section className="border-y border-border bg-card">
-        <div className="mx-auto w-full md:max-w-7xl px-6 py-16">
-          <h2 className="text-2xl font-bold tracking-tight">
-            Everyday situations
-          </h2>
-          <p className="mt-2 max-w-2xl text-muted-foreground">
-            Most people arrive with a small, urgent problem. These are the ones
-            we see most often, and the tools that solve them.
-          </p>
+      <SectionContainer
+        id="daily-situation"
+        className="bg-card border-border border-y"
+      >
+        <h4 className="tracking-tight text-2xl font-semibold">
+          Everyday situations
+        </h4>
+        <p className="mt-2 max-w-2xl text-muted-foreground">
+          Most people arrive with a small, urgent problem. These are the ones we
+          see most often, and the tools that solve them.
+        </p>
 
-          <div className="mt-10 grid gap-5 md:grid-cols-2">
-            {SITUATIONS.map((s) => (
-              <article
-                key={s.title}
-                className="rounded-2xl border border-border bg-background p-6 shadow-sm"
-              >
-                <h3 className="font-bold">{s.title}</h3>
-                <p className="mt-2 leading-relaxed text-muted-foreground">
-                  {s.body}
-                </p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {s.tools.map((slug, i) => {
-                    const tool = toolBySlug(slug);
-                    if (!tool) return null;
-                    return (
-                      <Link key={slug} href={`/${slug}`} className={chip}>
-                        {s.tools.length > 1 && (
-                          <span className="text-xs text-muted-foreground">
-                            {i + 1}
-                          </span>
-                        )}
-                        {tool.title}
-                      </Link>
-                    );
-                  })}
-                </div>
-              </article>
-            ))}
-          </div>
+        <div className="mt-2 md:mt-10 grid gap-5 md:grid-cols-2">
+          {SITUATIONS.map((s) => (
+            <article
+              key={s.title}
+              className="rounded-2xl border border-border bg-background p-6 shadow-sm"
+            >
+              <h3 className="font-bold">{s.title}</h3>
+              <p className="mt-2 leading-relaxed text-muted-foreground">
+                {s.body}
+              </p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {s.tools.map((slug, i) => {
+                  const tool = toolBySlug(slug);
+                  if (!tool) return null;
+                  return (
+                    <Link key={slug} href={`/${slug}`} className={chip}>
+                      {s.tools.length > 1 && (
+                        <span className="text-xs text-muted-foreground">
+                          {i + 1}
+                        </span>
+                      )}
+                      {tool.title}
+                    </Link>
+                  );
+                })}
+              </div>
+            </article>
+          ))}
         </div>
-      </section>
+      </SectionContainer>
 
       {/* How it works */}
-      <section className="mx-auto max-w-7xl px-6 py-16">
-        <h2 className="text-2xl font-bold tracking-tight">
+      <SectionContainer id="how-it-works">
+        <h4 className="text-2xl font-bold tracking-tight">
           How it works, in plain words
-        </h2>
+        </h4>
         <p className="mt-2 max-w-2xl text-muted-foreground">
           “Runs in your browser” is easy to say and easy to doubt, so here is
           what actually happens.
         </p>
 
-        <ol className="mt-8 grid gap-6 md:grid-cols-3">
+        <ol className="mt-8 md:mt-15 grid gap-6 md:grid-cols-3">
           {HOW.map((h, i) => (
-            <li key={h.title}>
-              <span className="mx-auto grid h-10 w-10 place-items-center rounded-full bg-accent font-bold text-accent-foreground">
-                {i + 1}
-              </span>
-              <h3 className="text-center mt-5 font-semibold">{h.title}</h3>
-              <p className="text-center mt-3 text-sm leading-relaxed text-muted-foreground">
+            <li key={h.title} className="flex flex-col">
+              <div className="flex flex-row md:flex-col items-center gap-3">
+                <span className="grid w-8 h-8 md:h-10 md:w-10 place-items-center rounded-full bg-accent font-bold text-accent-foreground">
+                  {i + 1}
+                </span>
+                <h3 className="text-center font-semibold">{h.title}</h3>
+              </div>
+              <p className="text-start md:text-center mt-3 text-sm leading-relaxed text-muted-foreground">
                 {h.text}
               </p>
             </li>
@@ -231,33 +234,34 @@ export default function Home() {
             </p>
           </div>
         </div>
-      </section>
+      </SectionContainer>
 
       {/* Honest limits */}
-      <section className="border-y border-border bg-card w-full">
-        <div className="mx-auto max-w-7xl px-6 py-14">
-          <h2 className="text-2xl font-bold tracking-tight">
-            What to expect, honestly
-          </h2>
-          <p className="mt-2 max-w-2xl text-muted-foreground">
-            No tool does everything. These limits apply across the site, and
-            each tool page lists its own.
-          </p>
-          <ul className="mt-6 list-disc space-y-3 pl-6 leading-relaxed text-muted-foreground">
-            {LIMITS.map((l) => (
-              <li key={l}>{l}</li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <SectionContainer
+        id="limitation"
+        className="border-y border-border bg-card"
+      >
+        <h4 className="text-2xl font-bold tracking-tight">
+          What to expect, honestly
+        </h4>
+        <p className="mt-2 max-w-2xl text-muted-foreground">
+          No tool does everything. These limits apply across the site, and each
+          tool page lists its own.
+        </p>
+        <ul className="mt-6 list-disc space-y-3 pl-6 leading-relaxed text-muted-foreground">
+          {LIMITS.map((l) => (
+            <li key={l}>{l}</li>
+          ))}
+        </ul>
+      </SectionContainer>
 
       {/* Guides */}
       {guides.length > 0 && (
-        <section className="mx-auto max-w-7xl px-6 py-16">
+        <SectionContainer id="guides">
           <div className="flex flex-wrap items-end justify-between gap-3">
-            <h2 className="text-2xl font-bold tracking-tight">
+            <h4 className="text-2xl font-bold tracking-tight">
               Popular guides
-            </h2>
+            </h4>
             <Link
               href="/guides"
               className="inline-flex items-center gap-1.5 font-semibold text-primary hover:text-primary-hover"
@@ -277,14 +281,14 @@ export default function Home() {
               </li>
             ))}
           </ul>
-        </section>
+        </SectionContainer>
       )}
 
       {/* FAQ */}
-      <section className="mx-auto max-w-7xl px-6 pb-20">
-        <h2 className="text-center text-2xl font-bold tracking-tight">
+      <SectionContainer id="faq">
+        <h4 className="text-center text-2xl font-bold tracking-tight">
           Questions before you start
-        </h2>
+        </h4>
         <div className="mt-8 space-y-4">
           {FAQ.map((f) => (
             <div
@@ -308,7 +312,7 @@ export default function Home() {
           </Link>
           .
         </p>
-      </section>
+      </SectionContainer>
     </main>
   );
 }

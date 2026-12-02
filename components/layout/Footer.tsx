@@ -1,13 +1,21 @@
 import Link from "next/link";
+
+import { cn } from "@/lib/utils";
 import { COMPANY_LINKS, LEGAL_LINKS, type NavLink } from "@/lib/nav";
 import { SITE } from "@/lib/site";
 import { TOOLS } from "@/lib/tools";
 
-function FooterColumn({ title, links }: { title: string; links: NavLink[] }) {
+interface FooterColumnProps {
+  title: string;
+  links: NavLink[];
+  className?: string;
+}
+
+function FooterColumn({ title, links, className }: FooterColumnProps ) {
   return (
     <nav aria-label={title}>
       <h3 className="text-sm font-semibold text-foreground">{title}</h3>
-      <ul className="mt-4 space-y-3">
+      <ul className={cn("mt-4 space-y-3", className)}>
         {links.map((l) => (
           <li key={l.href}>
             <Link
@@ -30,7 +38,7 @@ export default function Footer() {
 
   return (
     <footer className="border-t border-border bg-card w-full mt-15">
-      <div className="mx-auto justify-center w-full px-6 py-12">
+      <div className="mx-auto justify-center w-full px-5 md:px-25 py-12">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 text-center">
           <div>
             <Link
@@ -44,7 +52,7 @@ export default function Footer() {
             </p>
           </div>
 
-          <FooterColumn title="Tools" links={toolLinks} />
+          <FooterColumn title="Tools" links={toolLinks} className="grid grid-cols-2 md:w-fit md:mx-auto md:space-x-2" />
           <FooterColumn title="Company" links={COMPANY_LINKS} />
           <FooterColumn title="Legal" links={LEGAL_LINKS} />
         </div>
