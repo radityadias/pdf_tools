@@ -13,10 +13,10 @@ import { TOOLS } from "@/lib/tools";
 
 export const metadata: Metadata = {
   title: {
-    absolute: `${SITE.name}: Free PDF Tools to Compress, Merge, Split & Sign`,
+    absolute: `${SITE.name}: Free PDF Tools to Compress, Merge, Split, Sign, Convert, Unlock, and Protect`,
   },
   description:
-    "Compress, merge, split, sign, protect and convert PDFs without uploading them. Every tool runs in your browser, with no account and no watermark.",
+    "Compress, merge, split, sign, protect, unlock, and convert PDFs without uploading them. Every tool runs in your browser, with no account and no watermark.",
   alternates: { canonical: "/" },
 };
 
