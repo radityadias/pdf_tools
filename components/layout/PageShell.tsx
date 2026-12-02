@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import SectionContainer from "./SectionContainer";
 
 export function PageShell({
   title,
@@ -13,7 +14,7 @@ export function PageShell({
 }) {
   return (
     <main className="bg-background text-foreground w-full">
-      <div className="mx-auto w-full px-12 py-14">
+      <SectionContainer>
         <header className="border-b border-border pb-8">
           <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl mt-10">{title}</h1>
           {intro && <p className="mt-3 text-lg text-muted-foreground">{intro}</p>}
@@ -22,7 +23,7 @@ export function PageShell({
           )}
         </header>
         <div className="mt-10 space-y-10">{children}</div>
-      </div>
+      </SectionContainer>
     </main>
   );
 }
