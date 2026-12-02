@@ -323,7 +323,7 @@ export default function SignatureCreator({
           ) : (
             <>
               <div
-                className="grid min-h-[8rem] place-items-center rounded-xl border border-border p-3"
+                className="grid min-h-32 place-items-center rounded-xl border border-border p-3"
                 style={{
                   backgroundImage:
                     "conic-gradient(#e5e7eb 25%, #fff 0 50%, #e5e7eb 0 75%, #fff 0)",

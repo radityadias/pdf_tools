@@ -346,7 +346,7 @@ export default function PdfReorder() {
                   } ${busy ? "" : "cursor-grab active:cursor-grabbing"}`}
                 >
                   <div
-                    className={`relative aspect-[3/4] w-full overflow-hidden rounded border border-border bg-secondary ${
+                    className={`relative aspect-3/4 w-full overflow-hidden rounded border border-border bg-secondary ${
                       item.deleted ? "opacity-40" : ""
                     }`}
                   >

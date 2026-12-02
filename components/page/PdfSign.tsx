@@ -290,7 +290,7 @@ export default function PdfSign() {
                         type="button"
                         onClick={() => place(a)}
                         title={`Add "${a.label}" to page ${pageIndex + 1}`}
-                        className="grid h-20 min-w-[7rem] max-w-[12rem] place-items-center rounded-xl border border-border bg-white p-2 transition hover:border-primary/60"
+                        className="grid h-20 min-w-28 max-w-48 place-items-center rounded-xl border border-border bg-white p-2 transition hover:border-primary/60"
                       >
                         <img src={a.dataUrl} alt={a.label} className="max-h-16 w-auto max-w-full" />
                       </button>
@@ -397,7 +397,7 @@ export default function PdfSign() {
               >
                 <ChevronLeft className="h-4 w-4" aria-hidden />
               </button>
-              <span className="min-w-[8rem] text-center text-sm font-semibold text-foreground">
+              <span className="min-w-32 text-center text-sm font-semibold text-foreground">
                 Page {pageIndex + 1} of {numPages}
                 {pageItems.length > 0 && (
                   <span className="font-normal text-muted-foreground"> · {pageItems.length} placed</span>

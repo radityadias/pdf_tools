@@ -371,7 +371,7 @@ export default function PdfToImage() {
                 ))}
               </div>
 
-              <div className="grid max-h-[28rem] grid-cols-3 gap-3 overflow-y-auto rounded-xl border border-border bg-background p-3 sm:grid-cols-4 md:grid-cols-5">
+              <div className="grid max-h-112 grid-cols-3 gap-3 overflow-y-auto rounded-xl border border-border bg-background p-3 sm:grid-cols-4 md:grid-cols-5">
                 {Array.from({ length: totalPages }, (_, i) => {
                   const on = selected.has(i);
                   const loading = i < MAX_THUMBS && !thumbs[i];
@@ -397,7 +397,7 @@ export default function PdfToImage() {
                         />
                       ) : (
                         <div
-                          className={`aspect-[3/4] w-full rounded bg-secondary ${
+                          className={`aspect-3/4 w-full rounded bg-secondary ${
                             loading ? "animate-pulse" : ""
                           }`}
                         />
