@@ -84,7 +84,7 @@ export default function ToolContent({ slug }: { slug: string }) {
                 key={f.q}
                 className="rounded-xl border border-border bg-background p-5"
               >
-                <h3 className="font-semibold text-foreground">{f.q}</h3>
+                <h4 className="font-semibold text-lg text-foreground">{f.q}</h4>
                 <p className="mt-2 leading-relaxed text-muted-foreground">
                   {f.a}
                 </p>
@@ -95,7 +95,7 @@ export default function ToolContent({ slug }: { slug: string }) {
 
         {guides.length > 0 && (
           <div>
-            <H2>Related guides</H2>
+            <h4 className="text-xl font-bold">Related guides</h4>
             <ul className="mt-4 space-y-2">
               {guides.map((g) => (
                 <li key={g.slug}>
@@ -113,7 +113,7 @@ export default function ToolContent({ slug }: { slug: string }) {
 
         {related.length > 0 && (
           <div>
-            <H2>Related tools</H2>
+            <h4 className="text-xl font-bold">Related tools</h4>
             <div className="mt-6 grid gap-4 sm:grid-cols-3">
               {related.map(({ slug: s, title, desc, icon: Icon }) => (
                 <Link
