@@ -1,15 +1,17 @@
-"use client"
+"use client";
 
-import Link from "next/link"
-import { useEffect, useMemo, useRef, useState } from "react"
-import ActionButton from "@/components/layout/ActionButton"
-import FileCard from "@/components/layout/FileCard"
-import FileDropzone from "@/components/layout/FileDropzone"
-import OptionCards from "@/components/layout/OptionCards"
-import ResultCard from "@/components/layout/ResultCard"
-import { usePdfDocument } from "@/hooks/usePdfDocument"
-import { PDF_FILES } from "@/lib/files"
-import { formatBytes as fmt } from "@/lib/format"
+import Link from "next/link";
+import SectionContainer from "../layout/SectionContainer";
+import ActionButton from "@/components/layout/ActionButton";
+import FileCard from "@/components/layout/FileCard";
+import FileDropzone from "@/components/layout/FileDropzone";
+import OptionCards from "@/components/layout/OptionCards";
+import ResultCard from "@/components/layout/ResultCard";
+
+import { useEffect, useMemo, useRef, useState } from "react";
+import { usePdfDocument } from "@/hooks/usePdfDocument";
+import { PDF_FILES } from "@/lib/files";
+import { formatBytes as fmt } from "@/lib/format";
 import {
   compressPdf,
   MAX_PAGES,
@@ -19,100 +21,107 @@ import {
   type CompressResult,
   type Goal,
   type Preset,
-} from "@/services/compress"
+} from "@/services/compress";
 
-type Mode = "preset" | "target"
-type Unit = "KB" | "MB"
+type Mode = "preset" | "target";
+type Unit = "KB" | "MB";
 
 const PRESETS: { value: Preset; title: string; desc: string }[] = [
   { value: "light", title: "Light", desc: "Best quality, larger file" },
   { value: "balanced", title: "Balanced", desc: "Recommended" },
   { value: "strong", title: "Strong", desc: "Smallest file, lower quality" },
-]
+];
 
 const TARGET_CHIPS = [
   { kb: 100, label: "100 KB" },
   { kb: 200, label: "200 KB" },
   { kb: 500, label: "500 KB" },
   { kb: 1024, label: "1 MB" },
-]
+];
 
 const MODES: { value: Mode; label: string }[] = [
   { value: "preset", label: "Quality level" },
   { value: "target", label: "Target file size" },
-]
+];
 
 function splitTarget(kb: number): { value: string; unit: Unit } {
   return kb >= 1024 && kb % 1024 === 0
     ? { value: String(kb / 1024), unit: "MB" }
-    : { value: String(kb), unit: "KB" }
+    : { value: String(kb), unit: "KB" };
 }
 
-type ResultState = CompressResult & { url: string | null }
+type ResultState = CompressResult & { url: string | null };
 
-export default function PdfCompressor({ defaultTargetKB }: { defaultTargetKB?: number }) {
-  const initialTarget = splitTarget(defaultTargetKB ?? 200)
+export default function PdfCompressor({
+  defaultTargetKB,
+}: {
+  defaultTargetKB?: number;
+}) {
+  const initialTarget = splitTarget(defaultTargetKB ?? 200);
 
-  const [file, setFile] = useState<File | null>(null)
-  const [mode, setMode] = useState<Mode>(defaultTargetKB ? "target" : "preset")
-  const [preset, setPreset] = useState<Preset>("balanced")
-  const [targetValue, setTargetValue] = useState(initialTarget.value)
-  const [unit, setUnit] = useState<Unit>(initialTarget.unit)
-  const [grayscale, setGrayscale] = useState(false)
+  const [file, setFile] = useState<File | null>(null);
+  const [mode, setMode] = useState<Mode>(defaultTargetKB ? "target" : "preset");
+  const [preset, setPreset] = useState<Preset>("balanced");
+  const [targetValue, setTargetValue] = useState(initialTarget.value);
+  const [unit, setUnit] = useState<Unit>(initialTarget.unit);
+  const [grayscale, setGrayscale] = useState(false);
 
-  const [busy, setBusy] = useState(false)
-  const [progress, setProgress] = useState<CompressProgress>({ fraction: 0, status: "" })
-  const [error, setError] = useState<string | null>(null)
-  const [result, setResult] = useState<ResultState | null>(null)
+  const [busy, setBusy] = useState(false);
+  const [progress, setProgress] = useState<CompressProgress>({
+    fraction: 0,
+    status: "",
+  });
+  const [error, setError] = useState<string | null>(null);
+  const [result, setResult] = useState<ResultState | null>(null);
 
-  const urlRef = useRef<string | null>(null)
-  const abortRef = useRef<AbortController | null>(null)
+  const urlRef = useRef<string | null>(null);
+  const abortRef = useRef<AbortController | null>(null);
 
   const { totalPages, thumbs } = usePdfDocument(file, {
     limit: 1, // only page 1 is needed for the preview
     onError: (message) => {
-      setError(message)
-      setFile(null)
+      setError(message);
+      setFile(null);
     },
-  })
+  });
 
   // Stop a running compression and revoke the download URL when leaving the page
   useEffect(() => {
     return () => {
       // eslint-disable-next-line react-hooks/exhaustive-deps
-      abortRef.current?.abort()
+      abortRef.current?.abort();
       // eslint-disable-next-line react-hooks/exhaustive-deps
-      if (urlRef.current) URL.revokeObjectURL(urlRef.current)
-    }
-  }, [])
+      if (urlRef.current) URL.revokeObjectURL(urlRef.current);
+    };
+  }, []);
 
   function clearResult() {
     if (urlRef.current) {
-      URL.revokeObjectURL(urlRef.current)
-      urlRef.current = null
+      URL.revokeObjectURL(urlRef.current);
+      urlRef.current = null;
     }
-    setResult(null)
+    setResult(null);
   }
 
   function pick(files: File[]) {
-    clearResult()
-    setError(null)
-    setFile(files[0])
+    clearResult();
+    setError(null);
+    setFile(files[0]);
   }
 
   function removeFile() {
-    abortRef.current?.abort()
-    clearResult()
-    setError(null)
-    setFile(null)
+    abortRef.current?.abort();
+    clearResult();
+    setError(null);
+    setFile(null);
   }
 
   // Target size in KB, or null while the input is empty or invalid
   const targetKB = useMemo(() => {
-    const n = Number(targetValue)
-    if (!targetValue.trim() || !Number.isFinite(n) || n <= 0) return null
-    return Math.round(unit === "MB" ? n * 1024 : n)
-  }, [targetValue, unit])
+    const n = Number(targetValue);
+    if (!targetValue.trim() || !Number.isFinite(n) || n <= 0) return null;
+    return Math.round(unit === "MB" ? n * 1024 : n);
+  }, [targetValue, unit]);
 
   const targetError =
     mode !== "target"
@@ -121,28 +130,31 @@ export default function PdfCompressor({ defaultTargetKB }: { defaultTargetKB?: n
         ? "Enter a target size."
         : targetKB < MIN_TARGET_KB || targetKB > MAX_TARGET_KB
           ? `Choose a size between ${MIN_TARGET_KB} KB and ${MAX_TARGET_KB / 1024} MB.`
-          : null
+          : null;
 
   const alreadySmall =
-    mode === "target" && targetKB !== null && !!file && file.size <= targetKB * 1024
-  const tooManyPages = totalPages > MAX_PAGES
+    mode === "target" &&
+    targetKB !== null &&
+    !!file &&
+    file.size <= targetKB * 1024;
+  const tooManyPages = totalPages > MAX_PAGES;
 
   async function handleCompress() {
-    if (!file) return
-    if (mode === "target" && (targetKB === null || targetError)) return
+    if (!file) return;
+    if (mode === "target" && (targetKB === null || targetError)) return;
 
     const goal: Goal =
       mode === "target"
         ? { kind: "target", targetKB: targetKB as number }
-        : { kind: "preset", preset }
+        : { kind: "preset", preset };
 
-    setBusy(true)
-    setError(null)
-    clearResult()
-    setProgress({ fraction: 0, status: "Starting…" })
+    setBusy(true);
+    setError(null);
+    clearResult();
+    setProgress({ fraction: 0, status: "Starting…" });
 
-    const controller = new AbortController()
-    abortRef.current = controller
+    const controller = new AbortController();
+    abortRef.current = controller;
 
     try {
       const res = await compressPdf(file, {
@@ -150,27 +162,28 @@ export default function PdfCompressor({ defaultTargetKB }: { defaultTargetKB?: n
         grayscale,
         signal: controller.signal,
         onProgress: setProgress,
-      })
+      });
 
       // Only results that have a new file to download need a URL
-      const hasFile = res.outcome === "compressed" || res.outcome === "target-missed"
-      const url = hasFile ? URL.createObjectURL(res.blob) : null
-      urlRef.current = url
-      setResult({ ...res, url })
+      const hasFile =
+        res.outcome === "compressed" || res.outcome === "target-missed";
+      const url = hasFile ? URL.createObjectURL(res.blob) : null;
+      urlRef.current = url;
+      setResult({ ...res, url });
     } catch (e) {
       if (e instanceof DOMException && e.name === "AbortError") {
-        setError("Compression cancelled.")
+        setError("Compression cancelled.");
       } else {
-        setError(e instanceof Error ? e.message : "Something went wrong")
+        setError(e instanceof Error ? e.message : "Something went wrong");
       }
     } finally {
-      setBusy(false)
-      abortRef.current = null
+      setBusy(false);
+      abortRef.current = null;
     }
   }
 
   function summary(r: ResultState) {
-    const percent = Math.round((1 - r.after / r.before) * 100)
+    const percent = Math.round((1 - r.after / r.before) * 100);
 
     switch (r.outcome) {
       case "compressed":
@@ -179,36 +192,44 @@ export default function PdfCompressor({ defaultTargetKB }: { defaultTargetKB?: n
             {fmt(r.before)} → <span className="font-bold">{fmt(r.after)}</span>{" "}
             <span className="text-muted-foreground">
               ({percent}% smaller
-              {r.targetBytes ? `, under your ${fmt(r.targetBytes)} target` : ""})
+              {r.targetBytes ? `, under your ${fmt(r.targetBytes)} target` : ""}
+              )
             </span>
           </>
-        )
+        );
       case "already-small":
         return (
           <>
-            Your PDF is already <span className="font-bold">{fmt(r.before)}</span>, under your{" "}
+            Your PDF is already{" "}
+            <span className="font-bold">{fmt(r.before)}</span>, under your{" "}
             {fmt(r.targetBytes ?? 0)} target, so nothing was changed.
           </>
-        )
+        );
       case "target-missed":
         return (
           <>
             Closest result: <span className="font-bold">{fmt(r.after)}</span>{" "}
             <span className="text-muted-foreground">
-              (your target was {fmt(r.targetBytes ?? 0)}, original {fmt(r.before)})
+              (your target was {fmt(r.targetBytes ?? 0)}, original{" "}
+              {fmt(r.before)})
             </span>
           </>
-        )
+        );
       case "no-gain":
-        return <>This PDF can&apos;t be made smaller this way, so your original was left unchanged.</>
+        return (
+          <>
+            This PDF can&apos;t be made smaller this way, so your original was
+            left unchanged.
+          </>
+        );
     }
   }
 
   const linkClass =
-    "font-medium text-primary underline underline-offset-2 hover:text-primary-hover"
+    "font-medium text-primary underline underline-offset-2 hover:text-primary-hover";
 
   return (
-    <div className="mx-auto w-full max-w-7xl space-y-6 p-6">
+    <SectionContainer className="space-y-6">
       <FileDropzone
         accept={PDF_FILES}
         onFiles={pick}
@@ -241,8 +262,8 @@ export default function PdfCompressor({ defaultTargetKB }: { defaultTargetKB?: n
             aria-checked={mode === m.value}
             disabled={busy}
             onClick={() => {
-              clearResult()
-              setMode(m.value)
+              clearResult();
+              setMode(m.value);
             }}
             className={`rounded-lg px-4 py-3 text-sm font-semibold transition disabled:opacity-60 ${
               mode === m.value
@@ -262,14 +283,16 @@ export default function PdfCompressor({ defaultTargetKB }: { defaultTargetKB?: n
           options={PRESETS}
           value={preset}
           onChange={(p) => {
-            clearResult()
-            setPreset(p)
+            clearResult();
+            setPreset(p);
           }}
           disabled={busy}
         />
       ) : (
         <div className="space-y-3">
-          <p className="text-sm font-semibold text-foreground">Make the PDF smaller than</p>
+          <p className="text-sm font-semibold text-foreground">
+            Make the PDF smaller than
+          </p>
 
           <div className="flex flex-wrap gap-2">
             {TARGET_CHIPS.map((c) => (
@@ -279,10 +302,10 @@ export default function PdfCompressor({ defaultTargetKB }: { defaultTargetKB?: n
                 disabled={busy}
                 aria-pressed={targetKB === c.kb}
                 onClick={() => {
-                  clearResult()
-                  const next = splitTarget(c.kb)
-                  setTargetValue(next.value)
-                  setUnit(next.unit)
+                  clearResult();
+                  const next = splitTarget(c.kb);
+                  setTargetValue(next.value);
+                  setUnit(next.unit);
                 }}
                 className={`rounded-full border px-4 py-2 text-sm font-semibold transition disabled:opacity-60 ${
                   targetKB === c.kb
@@ -302,8 +325,8 @@ export default function PdfCompressor({ defaultTargetKB }: { defaultTargetKB?: n
               min={1}
               value={targetValue}
               onChange={(e) => {
-                clearResult()
-                setTargetValue(e.target.value)
+                clearResult();
+                setTargetValue(e.target.value);
               }}
               disabled={busy}
               aria-label="Custom target size"
@@ -312,8 +335,8 @@ export default function PdfCompressor({ defaultTargetKB }: { defaultTargetKB?: n
             <select
               value={unit}
               onChange={(e) => {
-                clearResult()
-                setUnit(e.target.value as Unit)
+                clearResult();
+                setUnit(e.target.value as Unit);
               }}
               disabled={busy}
               aria-label="Size unit"
@@ -325,8 +348,9 @@ export default function PdfCompressor({ defaultTargetKB }: { defaultTargetKB?: n
           </div>
 
           <p className="text-sm text-muted-foreground">
-            The tool picks the highest quality that still fits. Scanned and photo-heavy PDFs can
-            reach small targets, but text-only PDFs usually can&apos;t.
+            The tool picks the highest quality that still fits. Scanned and
+            photo-heavy PDFs can reach small targets, but text-only PDFs usually
+            can&apos;t.
           </p>
           {targetError && <p className="text-sm text-red-600">{targetError}</p>}
         </div>
@@ -337,8 +361,8 @@ export default function PdfCompressor({ defaultTargetKB }: { defaultTargetKB?: n
           type="checkbox"
           checked={grayscale}
           onChange={(e) => {
-            clearResult()
-            setGrayscale(e.target.checked)
+            clearResult();
+            setGrayscale(e.target.checked);
           }}
           disabled={busy}
           className="mt-0.5 h-4 w-4 accent-primary"
@@ -353,8 +377,12 @@ export default function PdfCompressor({ defaultTargetKB }: { defaultTargetKB?: n
 
       {tooManyPages && (
         <p role="alert" className="text-red-600">
-          This PDF has {totalPages} pages, and the compressor supports up to {MAX_PAGES}. Split it
-          first with <Link href="/split-pdf" className={linkClass}>Split PDF</Link>.
+          This PDF has {totalPages} pages, and the compressor supports up to{" "}
+          {MAX_PAGES}. Split it first with{" "}
+          <Link href="/split-pdf" className={linkClass}>
+            Split PDF
+          </Link>
+          .
         </p>
       )}
 
@@ -373,8 +401,8 @@ export default function PdfCompressor({ defaultTargetKB }: { defaultTargetKB?: n
       >
         {alreadySmall && !busy && (
           <p className="text-center text-sm text-muted-foreground">
-            Your file ({file ? fmt(file.size) : ""}) is already under this size. Choose a smaller
-            target.
+            Your file ({file ? fmt(file.size) : ""}) is already under this size.
+            Choose a smaller target.
           </p>
         )}
       </ActionButton>
@@ -404,15 +432,16 @@ export default function PdfCompressor({ defaultTargetKB }: { defaultTargetKB?: n
 
           {result.dpi !== undefined && result.dpi < 72 && (
             <p className="text-sm text-muted-foreground">
-              To reach this size, pages were reduced to about {result.dpi} DPI, so small text may be
-              hard to read. Zoom in and check the result before you send it.
+              To reach this size, pages were reduced to about {result.dpi} DPI,
+              so small text may be hard to read. Zoom in and check the result
+              before you send it.
             </p>
           )}
 
           {result.outcome === "no-gain" && (
             <p className="text-sm text-muted-foreground">
-              PDFs that are mostly text are already compact, and rebuilding them as images would
-              make them larger.
+              PDFs that are mostly text are already compact, and rebuilding them
+              as images would make them larger.
             </p>
           )}
 
@@ -420,14 +449,22 @@ export default function PdfCompressor({ defaultTargetKB }: { defaultTargetKB?: n
             <div className="text-sm text-muted-foreground">
               <p>This file can&apos;t quite reach your target. You could:</p>
               <ul className="mt-2 list-disc space-y-1 pl-6">
-                <li>Turn on black &amp; white, which usually saves some space.</li>
+                <li>
+                  Turn on black &amp; white, which usually saves some space.
+                </li>
                 <li>
                   Remove pages you don&apos;t need with{" "}
-                  <Link href="/reorder-pdf" className={linkClass}>Reorder PDF</Link>.
+                  <Link href="/reorder-pdf" className={linkClass}>
+                    Reorder PDF
+                  </Link>
+                  .
                 </li>
                 <li>
                   Cut the document into parts with{" "}
-                  <Link href="/split-pdf" className={linkClass}>Split PDF</Link>.
+                  <Link href="/split-pdf" className={linkClass}>
+                    Split PDF
+                  </Link>
+                  .
                 </li>
                 <li>Or choose a slightly larger target.</li>
               </ul>
@@ -435,6 +472,6 @@ export default function PdfCompressor({ defaultTargetKB }: { defaultTargetKB?: n
           )}
         </div>
       )}
-    </div>
-  )
+    </SectionContainer>
+  );
 }

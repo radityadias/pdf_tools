@@ -1,5 +1,7 @@
-import type { ReactNode } from "react";
 import Link from "next/link";
+import SectionContainer from "../layout/SectionContainer";
+
+import type { ReactNode } from "react";
 import { GUIDES } from "@/lib/guides";
 import { TOOL_CONTENT } from "@/lib/tool-content";
 import { TOOLS } from "@/lib/tools";
@@ -33,10 +35,10 @@ export default function ToolContent({ slug }: { slug: string }) {
   const guides = GUIDES.filter((g) => g.tool === slug);
 
   return (
-    <section className="mt-12 border-t border-border bg-card w-full">
-      <div className="mx-auto max-w-7xl space-y-14 px-6 py-14">
+    <SectionContainer className="bg-card border-t border-border">
+      <div className="mx-auto space-y-14 py-5">
         <div className="space-y-4">
-          <H2>About {tool.title}</H2>
+          <h4 className="text-xl font-bold">About {tool.title}</h4>
           {content.intro.map((p) => (
             <p key={p} className="leading-relaxed text-muted-foreground">
               {p}
@@ -45,16 +47,16 @@ export default function ToolContent({ slug }: { slug: string }) {
         </div>
 
         <div>
-          <H2>How to use {tool.title}</H2>
+          <h4 className="text-xl font-bold">How to use {tool.title}</h4>
           <ol className="mt-6 space-y-5">
             {content.steps.map((s, i) => (
-              <li key={s.title} className="flex gap-4">
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-accent font-bold text-accent-foreground">
+              <li key={s.title} className="flex gap-2">
+                <span className="grid w-7 h-7 md:h-9 md:w-9 shrink-0 place-items-center rounded-full bg-accent font-bold text-accent-foreground">
                   {i + 1}
                 </span>
-                <div>
-                  <h3 className="font-semibold text-foreground">{s.title}</h3>
-                  <p className="mt-1 leading-relaxed text-muted-foreground">
+                <div className="flex flex-col gap-2">
+                  <h4 className="mt-0.5 md:mt-1.5 font-semibold text-foreground">{s.title}</h4>
+                  <p className="leading-relaxed text-muted-foreground">
                     {s.text}
                   </p>
                 </div>
@@ -65,17 +67,17 @@ export default function ToolContent({ slug }: { slug: string }) {
 
         <div className="grid gap-10 md:grid-cols-2">
           <div>
-            <H2>Tips for better results</H2>
+            <h4 className="text-xl font-bold">Tips for better results</h4>
             <BulletList items={content.tips} />
           </div>
           <div>
-            <H2>Good to know</H2>
+            <h4 className="text-xl font-bold">Good to know</h4>
             <BulletList items={content.limits} />
           </div>
         </div>
 
         <div>
-          <H2>Frequently asked questions</H2>
+          <h4 className="text-xl font-bold">Frequently asked questions</h4>
           <div className="mt-6 space-y-4">
             {content.faqs.map((f) => (
               <div
@@ -128,6 +130,6 @@ export default function ToolContent({ slug }: { slug: string }) {
           </div>
         )}
       </div>
-    </section>
+    </SectionContainer>
   );
 }
